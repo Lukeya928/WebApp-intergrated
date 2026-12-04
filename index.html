@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>SEOUL GUIDE | 서울 통합 안내</title>
+  <style>
+    :root{color-scheme:light;--bg:#f7f7f2;--paper:#fff;--ink:#202b24;--muted:#5e6b61;--line:#dce2d9;--green:#245b43;--soft:#e5eee6;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #8a602f;outline-offset:4px} [hidden]{display:none!important}
+    .wrap{width:min(1180px,100%);margin:auto;padding-inline:clamp(16px,4vw,40px)}
+    .header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px)}
+    .header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:12px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:850;letter-spacing:-.03em;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--green);color:white}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.11em;font-weight:650;margin-top:2px}
+    svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+    .nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.nav a{padding:9px 14px;border-radius:9px;font-size:14px;font-weight:650;color:var(--muted);white-space:nowrap}.nav a:hover,.nav a[aria-current="page"]{background:var(--soft);color:var(--green)}
+    main{flex:1;min-height:0}.home{padding-block:clamp(30px,6vw,82px) 52px}.hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,66px);background:#203c30;color:#fff;border-radius:25px;min-height:300px;display:flex;align-items:center;isolation:isolate}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #b7cfba38;border-radius:50%;width:360px;height:360px;right:-50px;top:-100px;z-index:-1}.hero:after{width:500px;height:500px;right:-120px;top:-170px}.hero-text{max-width:700px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#c9d9c7;margin:0 0 20px}.hero h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.065em;line-height:1.18;margin:0 0 18px;word-break:keep-all}.hero p:last-child{margin:0;line-height:1.75;color:#d9e5d9;font-size:clamp(14px,1.6vw,17px);word-break:keep-all}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:38px 0 17px}.section-head h2{font-size:23px;letter-spacing:-.055em;margin:0}.section-head span{font-size:12px;color:var(--muted);font-weight:650;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:flex;flex-direction:column;align-items:flex-start;min-height:255px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:19px;transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{transform:translateY(-4px);border-color:#8bad98;box-shadow:0 12px 28px #213f2910}.card-top{width:100%;display:flex;align-items:center;justify-content:space-between}.app-icon{width:53px;height:53px;border-radius:15px;display:grid;place-items:center;background:#f4ead7;color:#80531f}.app-icon svg{width:29px;height:29px}.map-icon{background:#e0eee5;color:#245b43}.palace-icon{background:#f4e5e1;color:#924b3a}.card-number{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.1em}.card h3{margin:20px 0 6px;font-size:23px;letter-spacing:-.045em}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 20px;word-break:keep-all}.card-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;border-top:1px solid var(--line);padding-top:16px;font-size:13px;font-weight:750;color:var(--green)}.card-link svg{width:18px;height:18px}
+    .footer{padding:20px 0 max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .viewer-mode{height:100dvh;min-height:0;overflow:hidden}.viewer-mode main{display:flex;flex-direction:column}.viewer-mode .footer{display:none}.viewer{flex:1;min-height:0;display:flex;flex-direction:column;background:white}.viewer-bar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,3vw,30px);border-bottom:1px solid var(--line);background:var(--bg)}.viewer-title{font-size:14px;font-weight:750;display:flex;align-items:center;gap:9px;min-width:0}.viewer-title a{color:var(--green);display:flex;align-items:center;gap:4px;white-space:nowrap}.viewer-title svg,.external svg{width:16px;height:16px}.viewer-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.external{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650;color:var(--green);white-space:nowrap}.frame{display:block;border:0;width:100%;flex:1;min-height:0;background:white}
+    @media(max-width:720px){.header-inner{gap:8px;padding-block:10px}.brand-mark{width:32px;height:32px}.nav{width:100%;justify-content:space-between;gap:2px}.nav a{flex:1;text-align:center;font-size:13px;padding:8px 4px}.home{padding-top:22px}.hero{min-height:245px;border-radius:19px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:210px;padding:20px}.section-head{margin-top:28px}.viewer-bar{gap:8px;padding-block:9px}.viewer-title{font-size:12px}.external{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <!-- 아이콘 정의: 외부 이미지나 라이브러리 없이 사용 -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M3 19h18M5 15h14M7 11h10M12 3 3 8h18zM7 15v4m10-4v4M9 11v4m6-4v4"/></symbol>
+    <symbol id="i-weather" viewBox="0 0 24 24"><path d="M12 2v2m-6.4.6 1.4 1.4M2 11h2m14-6.4L16.6 6M20 11h2M7.5 11a4.5 4.5 0 0 1 8.7-1.6"/><path d="M7 21a4 4 0 1 1 .4-8 5.5 5.5 0 0 1 10.5 1A3.5 3.5 0 1 1 18 21Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="i-palace" viewBox="0 0 24 24"><path d="M3 21h18M5 18h14M6 12h12M3 9c4 0 7-2 9-5 2 3 5 5 9 5zM6 9v3m12-3v3M7 12v6m10-6v6M10 18v-4h4v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 6-6 6 6 6m-6-6h16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M10 5H5v14h14v-5"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" data-app="home"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-brand"/></svg></span><span>SEOUL GUIDE<small>서울 통합 안내</small></span></a>
+      <!-- 모든 앱 경로는 index.html이 위치한 최상위 폴더 기준 상대경로 -->
+      <nav class="nav" aria-label="앱 전환 메뉴">
+        <a href="./index.html" data-app="home" aria-current="page">홈</a>
+        <a href="./Weather/weather-app-integrated.html" data-app="weather">날씨</a>
+        <a href="./SeoulNavigation/Seoul_GoogleMaps_GPS_Navigation.html" data-app="map">지도</a>
+        <a href="./Kyungbok/Gyeongbokgung.html" data-app="palace">경복궁</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="home wrap">
+      <div class="hero"><div class="hero-text"><p class="eyebrow">Weather · Navigation · Heritage</p><h1>서울을 만나는<br>세 가지 방법.</h1><p>오늘의 날씨를 확인하고, 목적지까지 길을 찾고,<br>경복궁의 역사와 문화를 탐방해 보세요.</p></div></div>
+      <div class="section-head"><h2>서비스 바로가기</h2><span>03 APPLICATIONS</span></div>
+      <div class="cards">
+        <a class="card" href="./Weather/weather-app-integrated.html" data-app="weather"><div class="card-top"><span class="app-icon"><svg aria-hidden="true"><use href="#i-weather"/></svg></span><span class="card-number">01 / WEATHER</span></div><h3>지역별 날씨</h3><p>현재 기온, 시간별 날씨, 7일 예보와 도시 검색을 한눈에 확인하세요.</p><span class="card-link">날씨 앱 실행<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="card" href="./SeoulNavigation/Seoul_GoogleMaps_GPS_Navigation.html" data-app="map"><div class="card-top"><span class="app-icon map-icon"><svg aria-hidden="true"><use href="#i-map"/></svg></span><span class="card-number">02 / NAVIGATION</span></div><h3>서울 길찾기</h3><p>Google Maps와 GPS를 활용해 장소를 검색하고 이동 경로를 확인하세요.</p><span class="card-link">지도 앱 실행<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="card" href="./Kyungbok/Gyeongbokgung.html" data-app="palace"><div class="card-top"><span class="app-icon palace-icon"><svg aria-hidden="true"><use href="#i-palace"/></svg></span><span class="card-number">03 / HERITAGE</span></div><h3>경복궁 문화유산 탐방</h3><p>궁궐의 역사와 건축물, 영상, 음악, 사진 갤러리를 만나 보세요.</p><span class="card-link">경복궁 앱 실행<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </section>
+    <!-- 각 앱은 독립 문서로 실행하여 CSS와 JavaScript 충돌을 방지 -->
+    <section id="viewer" class="viewer" hidden aria-label="선택한 앱">
+      <div class="viewer-bar"><div class="viewer-title"><a href="./index.html" data-app="home"><svg aria-hidden="true"><use href="#i-back"/></svg>홈으로</a><span id="appTitle" aria-live="polite"></span></div><a id="standalone" class="external" target="_blank" rel="noopener noreferrer">새 탭에서 열기<svg aria-hidden="true"><use href="#i-external"/></svg></a></div>
+      <iframe id="appFrame" class="frame" title="통합 앱 실행 화면" allow="geolocation; fullscreen" allowfullscreen></iframe>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>SEOUL GUIDE · 서울 통합 안내</span><span>모바일 프로그래밍 실습 프로젝트</span></div></footer>
+  <script>
+    'use strict';
+    // 메뉴의 href를 그대로 사용하므로 경로를 이중으로 관리하지 않는다.
+    const apps = new Map([
+      ['weather', '지역별 날씨'], ['map', '서울 길찾기'], ['palace', '경복궁 문화유산 탐방']
+    ]);
+    const home = document.getElementById('home');
+    const viewer = document.getElementById('viewer');
+    const frame = document.getElementById('appFrame');
+    const standalone = document.getElementById('standalone');
+    const appTitle = document.getElementById('appTitle');
+    let active = null;
+
+    function showApp(key) {
+      if (!apps.has(key)) key = 'home';
+      if (active === key) return;
+      active = key;
+      const isHome = key === 'home';
+      home.hidden = !isHome;
+      viewer.hidden = isHome;
+      document.body.classList.toggle('viewer-mode', !isHome);
+      document.querySelectorAll('.nav [data-app]').forEach(link => {
+        if (link.dataset.app === key) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (isHome) {
+        // 홈으로 돌아오면 이전 문서를 내린다. 미디어 및 GPS 추적도 종료된다.
+        frame.removeAttribute('src');
+        document.title = 'SEOUL GUIDE | 서울 통합 안내';
+        window.scrollTo(0, 0);
+        return;
+      }
+      const path = document.querySelector('.nav [data-app="' + key + '"]').getAttribute('href');
+      appTitle.textContent = apps.get(key);
+      frame.title = apps.get(key);
+      standalone.href = path;
+      document.title = apps.get(key) + ' | SEOUL GUIDE';
+      frame.src = path;
+      window.scrollTo(0, 0);
+    }
+
+    // 새 탭/수정키 클릭은 일반 링크 동작으로 남겨 둔다.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-app]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const key = link.dataset.app;
+      const hash = key === 'home' ? '#home' : '#' + key;
+      if (location.hash !== hash) location.hash = hash;
+      showApp(key);
+    });
+    // 브라우저 뒤로가기 및 #weather, #map, #palace 직접 접속 지원
+    function restoreApp() { showApp(location.hash.slice(1) || 'home'); }
+    window.addEventListener('hashchange', restoreApp);
+    restoreApp();
+  </script>
+</body>
+</html>
